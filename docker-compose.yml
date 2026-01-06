@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: smart-accident-db
+    environment:
+      POSTGRES_DB: smart_accident_db
+      POSTGRES_USER: smart_accident_user
+      POSTGRES_PASSWORD: smart_accident_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/config/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - smart-accident-network
+
+  # Redis Cache
+  redis:
+    image: redis:6-alpine
+    container_name: smart-accident-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - smart-accident-network
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart-accident-backend
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://smart_accident_user:smart_accident_pass@postgres:5432/smart_accident_db
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-jwt-secret-key
+      TWILIO_ACCOUNT_SID: your-twilio-account-sid
+      TWILIO_AUTH_TOKEN: your-twilio-auth-token
+      FIREBASE_SERVER_KEY: your-firebase-server-key
+      GOOGLE_MAPS_API_KEY: your-google-maps-api-key
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - smart-accident-network
+    command: npm run dev
+
+  # Web Dashboard
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: smart-accident-dashboard
+    environment:
+      REACT_APP_API_URL: http://localhost:3000/api
+      REACT_APP_SOCKET_URL: http://localhost:3000
+      REACT_APP_GOOGLE_MAPS_API_KEY: your-google-maps-api-key
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./dashboard:/app
+      - /app/node_modules
+    networks:
+      - smart-accident-network
+    command: npm run dev
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  smart-accident-network:
+    driver: bridge

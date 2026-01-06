@@ -1,0 +1,26 @@
+# This file contains the path of the Android SDK.
+# It should *NOT* be checked into Version Control Systems,
+# as it contains information specific to your local configuration.
+#
+# Location of the Android SDK. This is only used by Gradle.
+# For customization when using a Version Control System, please read the
+# header note.
+sdk.dir=/Users/username/Library/Android/sdk
+
+# Google Maps API Key
+# Get your API key from: https://console.developers.google.com/
+GOOGLE_MAPS_API_KEY=your_actual_google_maps_api_key_here
+
+# Firebase configuration
+# Download google-services.json from Firebase Console and place in app/ directory
+
+# Backend API configuration
+API_BASE_URL=http://10.0.2.2:3000/api/
+SOCKET_URL=http://10.0.2.2:3000
+
+# Debug configuration
+DEBUG_MODE=true
+ENABLE_LOGGING=true
+
+# Demo mode configuration
+DEMO_MODE_ENABLED=true

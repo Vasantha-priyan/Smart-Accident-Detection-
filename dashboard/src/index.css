@@ -1,0 +1,174 @@
+/* Global styles for Smart Accident Detection Dashboard */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Emergency theme colors */
+:root {
+  --emergency-red: #d32f2f;
+  --emergency-orange: #ff9800;
+  --emergency-yellow: #ffc107;
+  --emergency-green: #4caf50;
+  --emergency-blue: #2196f3;
+  --emergency-purple: #9c27b0;
+  --emergency-grey: #757575;
+  --emergency-dark: #212121;
+  --emergency-light: #fafafa;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--emergency-blue);
+  outline-offset: 2px;
+}
+
+/* Emergency alert animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0.3;
+  }
+}
+
+.emergency-pulse {
+  animation: pulse 2s infinite;
+}
+
+.emergency-blink {
+  animation: blink 1s infinite;
+}
+
+/* Utility classes */
+.text-emergency {
+  color: var(--emergency-red) !important;
+}
+
+.bg-emergency {
+  background-color: var(--emergency-red) !important;
+}
+
+.text-warning {
+  color: var(--emergency-orange) !important;
+}
+
+.bg-warning {
+  background-color: var(--emergency-orange) !important;
+}
+
+.text-success {
+  color: var(--emergency-green) !important;
+}
+
+.bg-success {
+  background-color: var(--emergency-green) !important;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Print styles */
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --emergency-red: #cc0000;
+    --emergency-green: #006600;
+    --emergency-blue: #0066cc;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
